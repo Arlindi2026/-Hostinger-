@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html (English) and es/index.html (Spanish) from src/template.html.
 Run: python3 build.py   No dependencies."""
-import re, pathlib, sys
+import re, pathlib, sys, urllib.parse
 root = pathlib.Path(__file__).parent
 
 def items(*xs): return "".join(f"<li>{x}</li>" for x in xs)
@@ -47,6 +47,7 @@ EN = dict(
  f_note="Nothing is stored on this site. Your request goes straight to our WhatsApp.",
  msg_intro="Hello, I would like a free estimate.",
  foot_area="Serving New York and New Jersey", dock_estimate="Free estimate",
+ chat_label="Chat on WhatsApp", chat_msg="Hello, I am writing from your website about a renovation.",
 )
 
 ES = dict(EN,
@@ -90,6 +91,7 @@ ES = dict(EN,
  f_note="Este sitio no guarda sus datos. Su pedido llega directo a nuestro WhatsApp.",
  msg_intro="Hola, quisiera un presupuesto gratis.",
  foot_area="Servimos Nueva York y Nueva Jersey", dock_estimate="Presupuesto gratis",
+ chat_label="Chatee por WhatsApp", chat_msg="Hola, les escribo desde su sitio web por una renovación.",
 )
 
 NOT_COPY = {"lang", "path", "en_current", "es_current"}
@@ -98,6 +100,7 @@ for d, out in ((EN, "index.html"), (ES, "es/index.html")):
     for k, v in d.items():  # house rule: no dashes in visible copy
         if k not in NOT_COPY and re.search(r"[-–—]", re.sub(r"</?li>", "", v)):
             sys.exit(f"dash in copy: {d['lang']}.{k}: {v}")
+    d = dict(d, chat_href="https://wa.me/19298669637?text=" + urllib.parse.quote(d["chat_msg"]))
     html = re.sub(r"\{\{(\w+)\}\}", lambda m: d[m.group(1)], tpl)
     (root / out).parent.mkdir(exist_ok=True)
     (root / out).write_text(html)

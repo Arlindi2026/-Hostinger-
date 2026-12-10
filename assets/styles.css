@@ -121,6 +121,10 @@ section[id]{max-width:var(--max);margin:0 auto;padding:var(--s5) var(--gutter)}
   padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(241,241,238,.96);border-top:1px solid var(--drywall)}
 .dock .btn{min-height:3rem;padding:0 .75rem;font-size:.9375rem}
 
+/* WhatsApp chat button: takes over from the dock on wide screens. */
+.chat{display:none;position:fixed;right:var(--gutter);bottom:var(--s3);z-index:6;gap:.6rem;box-shadow:0 6px 18px rgba(31,36,40,.22)}
+.chat:hover{background:var(--tape-deep);border-color:var(--tape-deep)}
+
 @media (min-width:44rem){
   .form{grid-template-columns:1fr 1fr;padding:var(--s4)}
   .wide{grid-column:1/-1}
@@ -133,6 +137,7 @@ section[id]{max-width:var(--max);margin:0 auto;padding:var(--s5) var(--gutter)}
 @media (min-width:62rem){
   body{padding-bottom:0}
   .dock{display:none}
+  .chat{display:inline-flex}
   .nav{display:flex}
   .phone{display:block}
   .hero{grid-template-columns:1.25fr .75fr;align-items:end;gap:var(--s5);padding-top:var(--s6);padding-bottom:var(--s6)}

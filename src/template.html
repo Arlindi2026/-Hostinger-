@@ -160,8 +160,13 @@
 
 <div class="dock">
   <a class="btn btn-solid" href="#estimate">{{dock_estimate}}</a>
-  <a class="btn btn-tape" href="https://wa.me/19298669637" rel="noopener">WhatsApp</a>
+  <a class="btn btn-tape" href="{{chat_href}}" rel="noopener">WhatsApp</a>
 </div>
+
+<a class="btn btn-tape chat" href="{{chat_href}}" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 4h16v12H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  {{chat_label}}
+</a>
 
 <script src="/assets/site.js" defer></script>
 </body>
