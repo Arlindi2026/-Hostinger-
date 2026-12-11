@@ -49,7 +49,7 @@
 ## 8. Contact and actions
 
 - Phone: +1 (929) 866 9637
-- WhatsApp: same number (assumed, TODO confirm)
+- WhatsApp: same number (confirmed by owner)
 - Email: TODO (not shown on the site yet)
 - Physical address and map: none
 - Social links: TODO
